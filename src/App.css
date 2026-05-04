@@ -78,18 +78,18 @@ body {
 	box-shadow: 0 6px 14px rgba(2,6,23,0.5), inset 0 -4px 8px rgba(255,255,255,0.06);
 }
 
-/* subtle focus state for accessibility if keyboard controls focus cells */
+
 .cell:focus {
 	outline: 2px solid rgba(0,188,212,0.16);
 }
 
-/* responsive: scale board down on small screens */
+
 @media (max-width: 420px) {
 	.tetris { max-width: 320px; padding: 14px; }
 	.board { transform: scale(0.9); transform-origin: top center; }
 }
 
-/* small helper to make scores and headings compact on very small screens */
+
 @media (max-width: 340px) {
 	.tetris h1 { font-size: 18px; }
 	.score { font-size: 13px; }
