@@ -1,38 +1,97 @@
-.App {
-  text-align: center;
+:root {
+	--bg: linear-gradient(135deg, #0f172a 0%, #071029 100%);
+	--panel: #0b1220;
+	--accent: #00bcd4;
+	--muted: #9aa4b2;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+	margin: 0;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: var(--bg);
+	color: #e6eef6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.tetris {
+	width: 100%;
+	max-width: 380px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+	border: 1px solid rgba(255,255,255,0.04);
+	padding: 18px;
+	border-radius: 12px;
+	box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+	text-align: center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.tetris h1 {
+	margin: 0;
+	font-size: 20px;
+	letter-spacing: 1px;
+	color: #f8fafc;
 }
 
-.App-link {
-  color: #61dafb;
+.score {
+	margin-top: 8px;
+	color: var(--muted);
+	font-weight: 600;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.game-over {
+	margin-top: 10px;
+	padding: 8px 10px;
+	background: rgba(255, 0, 0, 0.12);
+	color: #ffdddd;
+	border-radius: 8px;
+	font-weight: 700;
 }
+
+.board {
+	display: grid;
+	grid-auto-rows: 30px;
+	gap: 4px;
+	justify-content: center;
+	margin: 12px auto 0;
+	padding: 8px;
+	background: rgba(255,255,255,0.02);
+	border-radius: 8px;
+}
+
+.cell {
+	width: 30px;
+	height: 30px;
+	border-radius: 6px;
+	background: #ffffff;
+	border: 1px solid rgba(0,0,0,0.06);
+	transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.cell.filled {
+	transform: translateY(0);
+	box-shadow: 0 6px 14px rgba(2,6,23,0.5), inset 0 -4px 8px rgba(255,255,255,0.06);
+}
+
+/* subtle focus state for accessibility if keyboard controls focus cells */
+.cell:focus {
+	outline: 2px solid rgba(0,188,212,0.16);
+}
+
+/* responsive: scale board down on small screens */
+@media (max-width: 420px) {
+	.tetris { max-width: 320px; padding: 14px; }
+	.board { transform: scale(0.9); transform-origin: top center; }
+}
+
+/* small helper to make scores and headings compact on very small screens */
+@media (max-width: 340px) {
+	.tetris h1 { font-size: 18px; }
+	.score { font-size: 13px; }
+}
+
